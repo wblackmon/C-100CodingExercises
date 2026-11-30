@@ -1,7 +1,7 @@
 ﻿using System.Diagnostics;
 using EnumerablePrinter.Extensions;
 
-namespace Coding.Exercises;
+namespace Coding.Exercise.Utilities;
 
 public static class MethodBenchmark
 {

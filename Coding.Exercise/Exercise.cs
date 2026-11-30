@@ -1,13 +1,8 @@
-﻿using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using System.Reflection.Metadata.Ecma335;
-using System.Runtime.CompilerServices;
 
-namespace Coding.Exercises;
+namespace Coding.Exercise;
 
-public class Exercise
+public partial class Exercise
 {
     public static List<string> GetQualifiedPlayers(
         Dictionary<string, int> playerScores)
@@ -154,9 +149,6 @@ public class Exercise
         return input.SequenceEqual(input.Reverse());
     }
 
-    
-
-
 }
 
 public class Player
@@ -168,3 +160,4 @@ public class Statistics
 {
     public int? HighestScore { get; set; }
 }
+

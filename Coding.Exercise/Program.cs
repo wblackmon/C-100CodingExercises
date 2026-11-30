@@ -1,5 +1,7 @@
-﻿using Coding.Exercises;
+using Coding.Exercise.Utilities;
+using Coding.Exercise;
 using EnumerablePrinter.Extensions;
+using System.Xml.Linq;
 
 Console.WriteLine("Hello, CSharp Coders!");
 
@@ -101,10 +103,10 @@ d.Print();
 
 string[] inputs = { "radar", "hello", "racecar", "madam", };
 
-foreach (string input in inputs)
+foreach (string str in inputs)
 {
-    bool isPalindrome = Exercise.IsPalindrome(input);
-    string printPalindrome = PalindromeResult(isPalindrome, input);
+    bool isPalindrome = Exercise.IsPalindrome(str);
+    string printPalindrome = PalindromeResult(isPalindrome, str);
     printPalindrome.Print();
 }
 // Benchmark
@@ -122,4 +124,115 @@ string PalindromeResult(bool isPalindrome, string input)
 {
     return $"{input}: {isPalindrome}";
 }
+
+var schedule = new WeekSchedule();
+schedule[DayOfWeek.Monday] = "Gym";
+schedule.Schedule.Print();
+schedule["Friday"] = "Dinner with friends";
+schedule.Schedule.Print();
+
+var mondayNote = schedule["monday"];   // => "Gym" (case-insensitive)
+mondayNote.Print();
+var fridayNote = schedule[DayOfWeek.Friday]; // => "Dinner with friends"
+fridayNote.Print();
+var tuesdayNote = schedule["Tuesday"]; // => null
+tuesdayNote.Print();
+
+schedule.Schedule.Print();
+
+// schedule["Funday"]; // => throws ArgumentException
+
+var rangeResult = Exercise.SumInRange(start: 1, end: 4, 10, 20, 30, 40, 50);
+// => 90 (20 + 30 + 40)
+rangeResult.Print();
+rangeResult = Exercise.SumInRangeSlice(start: 1, end: 4, 10, 20, 30, 40, 50);
+rangeResult.Print();
+rangeResult = Exercise.SumInRangeLINQ(start: 1, end: 4, 10, 20, 30, 40, 50);
+rangeResult.Print();
+
+rangeResult = Exercise.SumInRange(start: 4, end: 2, 10, 20, 30, 40, 50);
+// => 0 (start >= end, so return 0)
+rangeResult.Print();
+
+rangeResult = Exercise.SumInRange(start: -2, end: 2, 5, 10, 15);
+// => 15 (5 + 10)
+rangeResult.Print();
+
+var objectList = new List<object> { 42, "hello", 99, new DateTime(2020, 1, 1), "world" };
+
+var separateResult = Exercise.SeparateObjects(objectList);
+separateResult.Print();
+
+MethodBenchmark.Run(
+    "foreach",
+    () => Exercise.SeparateObjects(objectList));
+
+MethodBenchmark.Run(
+    "LINQ",
+    () => Exercise.SeparateObjectsLINQ(objectList));
+// separateResult.ints = [42, 99]
+// separateResult.strings = ["hello", "world"]
+// separateResult.unknownCount = 1
+
+var structSumList = new List<int> { 100, 200, 300 };
+var strictSumResult = Exercise.StrictSum(structSumList);
+// => 600
+strictSumResult.Print();
+
+MethodBenchmark.Run(
+    "foreach",
+    () => Exercise.StrictSum(structSumList));
+
+MethodBenchmark.Run(
+    "LINQ",
+    () => Exercise.StrictSumLINQ(structSumList));
+
+var strictSumOverflow = new List<int> { int.MaxValue, 1 };
+// This call would throw an OverflowException:
+Exercise.StrictSum(strictSumOverflow);
+
+var safeSumInput = new List<int>
+{
+    1_000_000_000,
+    1_000_000_000,
+    1_000_000_000
+};
+
+var longResult = Exercise.SafeSum(safeSumInput);
+longResult.Print();
+
+MethodBenchmark.Run(
+    "foreach",
+    () => Exercise.SafeSum(safeSumInput));
+
+MethodBenchmark.Run(
+    "LINQ",
+    () => Exercise.SafeSumLINQ(safeSumInput));
+
+var basicFormatter = new TextFormatter();
+var shoutFormatter = new ShoutFormatter();
+var whisperFormatter = new WhisperFormatter();
+
+var basicResult = basicFormatter.Format("  hello world  ");
+basicResult.Print();
+// => "Message: hello world"  
+var shoutResult = shoutFormatter.Format("  coding is fun  ");
+shoutResult.Print();
+// => "SHOUT: CODING IS FUN!!!"  
+var whisperResult = whisperFormatter.Format("  Secret  ");
+whisperResult.Print();
+// => "whisper: (secret)"  
+
+var readUntilEndMarkerResult = Exercise.ReadUntilEndMarker("hello_world_END_extra"); 
+readUntilEndMarkerResult.Print();   
+// => "hello_world"
+ 
+readUntilEndMarkerResult = Exercise.ReadUntilEndMarker("no_marker_here");
+readUntilEndMarkerResult.Print();           
+// => "no_marker_here"
+ 
+readUntilEndMarkerResult = Exercise.ReadUntilEndMarker("start_END_middle_END_end"); 
+readUntilEndMarkerResult.Print();
+// => "start"
+
 
