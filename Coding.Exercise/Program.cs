@@ -1,7 +1,6 @@
 using Coding.Exercise.Utilities;
 using Coding.Exercise;
 using EnumerablePrinter.Extensions;
-using System.Xml.Linq;
 
 Console.WriteLine("Hello, CSharp Coders!");
 
@@ -223,16 +222,48 @@ var whisperResult = whisperFormatter.Format("  Secret  ");
 whisperResult.Print();
 // => "whisper: (secret)"  
 
-var readUntilEndMarkerResult = Exercise.ReadUntilEndMarker("hello_world_END_extra"); 
-readUntilEndMarkerResult.Print();   
+var readUntilEndMarkerResult = Exercise.ReadUntilEndMarker("hello_world_END_extra");
+readUntilEndMarkerResult.Print();
 // => "hello_world"
- 
+
 readUntilEndMarkerResult = Exercise.ReadUntilEndMarker("no_marker_here");
-readUntilEndMarkerResult.Print();           
+readUntilEndMarkerResult.Print();
 // => "no_marker_here"
- 
-readUntilEndMarkerResult = Exercise.ReadUntilEndMarker("start_END_middle_END_end"); 
+
+readUntilEndMarkerResult = Exercise.ReadUntilEndMarker("start_END_middle_END_end");
 readUntilEndMarkerResult.Print();
 // => "start"
 
+var dayOfWeekResult1 = DayOfWeek.Friday.IsWeekend();    // => false
+dayOfWeekResult1.Print();
+dayOfWeekResult1 = DayOfWeek.Sunday.IsWeekend();    // => true
+dayOfWeekResult1.Print();
 
+var countHalvingsResult = Exercise.CountHalvings(8);      // => 4 (8 → 4 → 2 → 1 → 0.5)
+countHalvingsResult.Print();
+countHalvingsResult = Exercise.CountHalvings(0.75);   // => 1 (0.75 → 0.375)
+countHalvingsResult.Print();
+countHalvingsResult = Exercise.CountHalvings(-5);   // => ArgumentException
+countHalvingsResult.Print();
+
+var notifications = new List<INotification>
+{
+    new EmailNotification(),
+    new SmsNotification()
+};
+
+Exercise.SendToAll(notifications, "user@example.com", "Hello!");
+// Output:  
+// [Email] To: user@example.com — Message: Hello!  
+// [SMS] To: user@example.com — Message: Hello!  
+
+var generator = new DiscountCodeGenerator(new RandomWrapper());
+int[] values = [0, 25, 26, 35];
+foreach (var item in values)
+{
+    string randomCode = generator.GenerateDiscountCode(item);
+    randomCode.Print();
+}
+string code = generator.GenerateDiscountCode(6);
+code.Print();
+// Possible output: "K9P2MX" or "X7J4QH" (varies due to randomness)
